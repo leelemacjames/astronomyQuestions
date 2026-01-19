@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Physics: Astronomy & Astrophysics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+        
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .theory-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .theory-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .formula {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        
+        .canvas-container {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        canvas {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            max-width: 100%;
+            background: #000;
+        }
+        
+        .controls {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .control-group {
+            margin: 15px 0;
+        }
+        
+        .control-group label {
+            display: inline-block;
+            width: 150px;
+            font-weight: bold;
+        }
+        
+        input[type="range"] {
+            width: 300px;
+            vertical-align: middle;
+        }
+        
+        button {
+            background: #667eea;
+            color: green;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .question-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            margin: 15px 0;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .options {
+            margin: 20px 0;
+        }
+        
+        .option {
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+        
+        .option.selected {
+            background: #d4e3fc;
+            border-color: #667eea;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .hint-box, .answer-box {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .hint-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+        }
+        
+        .hint-box.show {
+            display: block;
+        }
+        
+        .answer-box {
+            background: #d4edda;
+            border: 1px solid #28a745;
+        }
+        
+        .answer-box.show {
+            display: block;
+        }
+        
+        .button-group {
+            margin: 15px 0;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border: 1px solid #0c5460;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .key-concept {
+            background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .score-display {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            font-weight: bold;
+            z-index: 1000;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 10px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .control-group label {
+                width: 100%;
+                display: block;
+                margin-bottom: 5px;
+            }
+            
+            input[type="range"] {
+                width: 100%;
+            }
+            
+            .score-display {
+                position: static;
+                margin: 20px auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌟 Astronomy & Astrophysics</h1>
+            <p>IB Physics Interactive Learning Tool</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">Lee McCulloch-James</p>
+        </header>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('theory')">📚 Theory</button>
+            <button class="nav-tab" onclick="showTab('visualizations')">🎨 Visualizations</button>
+            <button class="nav-tab" onclick="showTab('practice')">✏️ Practice Questions</button>
+        </div>
+        
+        <div class="content">
+            <!-- THEORY TAB -->
+            <div id="theory" class="tab-content active">
+                <h1 style="color: #667eea; margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; border: 2px solid #667eea;">Fundamental Concepts in Astronomy</h1>
+                
+                <div class="theory-section">
+                    <h2>1. Stellar Distances & Parallax</h2>
+                    <p>Parallax is the apparent shift in a star's position as viewed from opposite sides of Earth's orbit.</p>
+                    
+                    <div class="formula">
+                        d (pc) = 1/p (arcsec)<br><br>
+                        where d = distance in parsecs, p = parallax angle in arcseconds
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Key Units:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Parsec (pc):</strong> Distance at which 1 AU subtends 1 arcsecond</li>
+                            <li>1 pc = 3.26 light-years = 3.09 × 10¹⁶ m</li>
+                            <li>1 arcsecond = 1/3600 degree</li>
+                            <li>Smaller parallax → Greater distance</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Example:</strong> A star with parallax p = 0.01 arcsec is at distance d = 1/0.01 = 100 pc
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>2. Luminosity, Apparent Brightness & Distance</h2>
+                    <p>Luminosity (L) is the total power radiated by a star. Apparent brightness (b) is the power received per unit area at Earth.</p>
+                    
+                    <div class="formula">
+                        b = L/(4πd²)<br><br>
+                        L ∝ R²T⁴ (Stefan-Boltzmann Law)
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Important Relationships:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>If two stars have same L, then b₁/b₂ = (d₂/d₁)²</li>
+                            <li>If two stars have same T, then L₁/L₂ = (R₁/R₂)²</li>
+                            <li>Combining: L = 4πR²σT⁴ where σ = Stefan-Boltzmann constant</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Problem-Solving Strategy:</strong><br>
+                        For two stars with same temperature and different brightness:<br>
+                        1. Use b₁/b₂ = (d₂/d₁)² × (R₁/R₂)² (combining both formulas)<br>
+                        2. Solve for the unknown radius or distance
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>3. Wien's Displacement Law</h2>
+                    <p>The peak wavelength of a blackbody's emission is inversely proportional to temperature.</p>
+                    
+                    <div class="formula">
+                        λ_max T = 2.9 × 10⁻³ m·K<br><br>
+                        λ_max = 2.9 × 10⁻³ / T
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Key Points:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Hotter stars → shorter λ_max (bluer)</li>
+                            <li>Cooler stars → longer λ_max (redder)</li>
+                            <li>Sun (T = 5800 K) → λ_max ≈ 500 nm (green, but appears white)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>4. The H-R Diagram</h2>
+                    <p>The Hertzsprung-Russell diagram plots luminosity vs. temperature (or spectral class).</p>
+                    
+                    <div class="key-concept">
+                        <strong>Reading the H-R Diagram:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Horizontal axis:</strong> Temperature (decreases left to right) OR spectral class</li>
+                            <li><strong>Vertical axis:</strong> Luminosity (increases upward)</li>
+                            <li><strong>Main Sequence:</strong> Diagonal band from top-left to bottom-right</li>
+                            <li><strong>Giants/Supergiants:</strong> Upper right (cool but luminous → large radius)</li>
+                            <li><strong>White Dwarfs:</strong> Lower left (hot but dim → small radius)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Important:</strong> Stars on the same diagonal line have the same radius. Moving up and right means increasing radius. Stars higher on the diagram are more luminous, stars to the left are hotter.
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>5. Solar Constant & Albedo</h2>
+                    <p>The solar constant (S) is the intensity of solar radiation at Earth's distance from the Sun.</p>
+                    
+                    <div class="formula">
+                        S ≈ 1360 W/m² (at 1 AU from Sun)
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Albedo (α):</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Fraction of incident radiation reflected by a surface</li>
+                            <li>0 ≤ α ≤ 1 (α = 0: perfect absorber, α = 1: perfect reflector)</li>
+                            <li>Absorbed intensity = S(1 - α) when Sun is directly overhead</li>
+                            <li>For spherical planet: average = S(1 - α)/4</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Important:</strong> When Sun is directly overhead and albedo = 0.25:<br>
+                        Intensity reaching surface = S(1 - 0.25) = 0.75S = 3S/4
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>6. Stellar Fusion</h2>
+                    <p>Stars generate energy through nuclear fusion in their cores.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Conditions for Fusion:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>High Temperature:</strong> ~10⁷ K to give nuclei enough kinetic energy to overcome electrostatic repulsion</li>
+                            <li><strong>High Density:</strong> To increase collision frequency between nuclei</li>
+                            <li>Both are required simultaneously in the stellar core</li>
+                        </ul>
+                    </div>
+                    
+                    <h3 style="margin-top: 20px;">Proton-Proton Chain (Main Sequence Stars):</h3>
+                    <div class="formula">
+                        Stage 1: ¹H + ¹H → ²H + e⁺ + ν<br>
+                        Stage 2: ¹H + ²H → ³He + γ<br>
+                        Stage 3: ³He + ³He → ⁴He + 2(¹H)<br><br>
+                        Net: 4(¹H) → ⁴He + 2e⁺ + 2ν + 2γ + energy
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>Energy Calculation:</strong><br>
+                        Q = Δm × c² = Δm(u) × 931.5 MeV/u<br>
+                        Remember to include positron mass in mass defect calculations!
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>7. Stellar Equilibrium</h2>
+                    <p>Stars maintain a stable state through the balance of forces.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Hydrostatic Equilibrium:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Inward:</strong> Gravitational force (compression)</li>
+                            <li><strong>Outward:</strong> Radiation/gas pressure (from fusion)</li>
+                            <li>Balance maintained during main sequence lifetime</li>
+                            <li>If fusion rate ↑ → pressure ↑ → star expands → fusion rate ↓ (negative feedback)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>8. Doppler Effect in Astronomy</h2>
+                    <p>The Doppler effect causes wavelength shifts in light from moving sources.</p>
+                    
+                    <div class="formula">
+                        Δλ/λ₀ = v/c (for v << c)<br><br>
+                        Approaching source: λ_observed < λ₀ (blueshift)<br>
+                        Receding source: λ_observed > λ₀ (redshift)
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Applications:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Measuring stellar rotation (spectral line broadening and shift)</li>
+                            <li>Detecting binary stars and exoplanets</li>
+                            <li>Measuring galaxy recession velocities (Hubble's Law)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-box">
+                        <strong>For rotating objects:</strong> v = 2πR/T where T is the rotation period<br>
+                        Combine with Doppler: T = λ₀(2πR)/(c·Δλ)
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h2>9. Main Sequence Lifetime</h2>
+                    <p>The time a star spends on the main sequence depends on its mass and luminosity.</p>
+                    
+                    <div class="formula">
+                        t_MS ≈ (M_fuel × energy per reaction)/(L × mass per reaction)<br><br>
+                        For solar-type stars: t_MS ∝ M/L
+                    </div>
+                    
+                    <div class="key-concept">
+                        <strong>Important Assumptions:</strong>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Luminosity remains approximately constant</li>
+                            <li>Fusion rate remains roughly steady</li>
+                            <li>Only ~10% of hydrogen mass is accessible for fusion (core only)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VISUALIZATIONS TAB -->
+            <div id="visualizations" class="tab-content">
+                <h1 style="color: #667eea; margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; border: 2px solid #667eea;">Interactive Visualizations</h1>
+                
+                <!-- Parallax Visualization -->
+                <div class="canvas-container">
+                    <h2>Stellar Parallax</h2>
+                    <canvas id="parallaxCanvas" width="800" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Star Distance:</label>
+                            <input type="range" id="starDistance" min="50" max="500" value="200" oninput="updateParallax()">
+                            <span id="distanceValue">200</span> pc
+                        </div>
+                        <button onclick="toggleParallaxAnimation()">⏯ Play/Pause</button>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Parallax angle:</strong> p = <span id="parallaxAngle">0.005</span> arcsec</p>
+                        <p><strong>Formula:</strong> d = 1/p → As distance increases, parallax angle decreases</p>
+                    </div>
+                </div>
+                
+                <!-- H-R Diagram -->
+                <div class="canvas-container">
+                    <h2>Hertzsprung-Russell Diagram</h2>
+                    <canvas id="hrCanvas" width="800" height="600"></canvas>
+                    <div class="controls">
+                        <p>Click on the diagram to see stellar properties</p>
+                        <button onclick="resetHR()">🔄 Reset</button>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Selected Star:</strong></p>
+                        <p>Temperature: <span id="hrTemp">-</span> K</p>
+                        <p>Luminosity: <span id="hrLum">-</span> L☉</p>
+                        <p>Type: <span id="hrType">-</span></p>
+                    </div>
+                </div>
+                
+                <!-- Stefan-Boltzmann Visualization -->
+                <div class="canvas-container">
+                    <h2>Blackbody Radiation & Wien's Law</h2>
+                    <canvas id="blackbodyCanvas" width="800" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Temperature:</label>
+                            <input type="range" id="bbTemp" min="2000" max="15000" step="100" value="5800" oninput="updateBlackbody()">
+                            <span id="bbTempValue">5800</span> K
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Peak wavelength:</strong> λ_max = <span id="peakWavelength">500</span> nm</p>
+                        <p><strong>Color region:</strong> <span id="colorRegion">Yellow-Green</span></p>
+                        <p><strong>Wien's Law:</strong> λ_max × T = 2.9 × 10⁻³ m·K</p>
+                    </div>
+                </div>
+                
+                <!-- Luminosity-Radius-Temperature -->
+                <div class="canvas-container">
+                    <h2>Stellar Luminosity: L ∝ R²T⁴</h2>
+                    <canvas id="luminosityCanvas" width="600" height="600"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Radius (R☉):</label>
+                            <input type="range" id="starRadius" min="0.1" max="5" step="0.1" value="1" oninput="updateLuminosity()">
+                            <span id="radiusDisplay">1.0</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Temperature:</label>
+                            <input type="range" id="starTemp" min="3000" max="10000" step="100" value="5800" oninput="updateLuminosity()">
+                            <span id="tempDisplay">5800</span> K
+                        </div>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Luminosity:</strong> L = <span id="lumValue">1.00</span> L☉</p>
+                        <p><strong>Comparison:</strong> Same T, 2× radius → 4× luminosity</p>
+                    </div>
+                </div>
+                
+                <!-- Doppler Effect -->
+                <div class="canvas-container">
+                    <h2>Doppler Shift in Stellar Rotation</h2>
+                    <canvas id="dopplerCanvas" width="800" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Rotation Speed:</label>
+                            <input type="range" id="rotationSpeed" min="0" max="50" value="2" oninput="updateDoppler()">
+                            <span id="speedDisplay">2</span> km/s
+                        </div>
+                        <button onclick="toggleDopplerAnimation()">⏯ Play/Pause</button>
+                    </div>
+                    <div class="info-box">
+                        <p><strong>Approaching side:</strong> λ < λ₀ (blueshift)</p>
+                        <p><strong>Receding side:</strong> λ > λ₀ (redshift)</p>
+                        <p><strong>Wavelength shift:</strong> Δλ = <span id="wavelengthShift">0.004</span> nm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PRACTICE TAB -->
+            <div id="practice" class="tab-content">
+                <h1 style="color: #667eea; margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; border: 2px solid #667eea;">Practice Questions</h1>
+                <div class="score-display" id="scoreDisplay">Score: 0/8</div>
+                
+                <!-- Question 1 -->
+                <div class="question-card" id="q1">
+                    <div class="question-header">
+                        <span class="question-number">Question 1</span>
+                        <span>25M.1A.SL.TZ1.25</span>
+                    </div>
+                    <div class="question-text">
+                        A star has a parallax angle of 1 × 10⁻² arcsecond at the orbit of Earth.<br><br>
+                        What is the distance from the Sun to the star?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q1', 'A', this)">A. 0.01 pc</div>
+                        <div class="option" onclick="selectOption('q1', 'B', this)">B. 0.02 pc</div>
+                        <div class="option" onclick="selectOption('q1', 'C', this)">C. 50 pc</div>
+                        <div class="option" onclick="selectOption('q1', 'D', this)">D. 100 pc</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q1')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q1', 'D')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q1-hint">
+                        <strong>Hint:</strong> Use d = 1/p where p is in arcseconds and d is in parsecs.
+                    </div>
+                    <div class="answer-box" id="q1-answer">
+                        <strong>Answer: D (100 pc)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        d = 1/p = 1/(1 × 10⁻²) = 1/0.01 = 100 pc
+                    </div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="question-card" id="q2">
+                    <div class="question-header">
+                        <span class="question-number">Question 2</span>
+                        <span>25M.1A.SL.TZ2.7</span>
+                    </div>
+                    <div class="question-text">
+                        The albedo of the atmosphere above a small region on Earth's surface is 0.25. The solar constant is S.<br><br>
+                        What is the incoming intensity of solar radiation incident on this region when the Sun is directly overhead?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q2', 'A', this)">A. 3S/16</div>
+                        <div class="option" onclick="selectOption('q2', 'B', this)">B. S/4</div>
+                        <div class="option" onclick="selectOption('q2', 'C', this)">C. 3S/4</div>
+                        <div class="option" onclick="selectOption('q2', 'D', this)">D. S</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q2')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q2', 'C')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q2-hint">
+                        <strong>Hint:</strong> Albedo = 0.25 means 25% is reflected. What fraction reaches the surface?
+                    </div>
+                    <div class="answer-box" id="q2-answer">
+                        <strong>Answer: C (3S/4)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        Intensity reaching surface = S(1 - albedo) = S(1 - 0.25) = 0.75S = 3S/4
+                    </div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="question-card" id="q3">
+                    <div class="question-header">
+                        <span class="question-number">Question 3</span>
+                        <span>25M.1A.SL.TZ2.25</span>
+                    </div>
+                    <div class="question-text">
+                        Stars X and Y have the same surface temperature. Star X has radius R and is at distance d from Earth. Star Y is at distance d/2 from Earth. The apparent brightness of Y is double that of X.<br><br>
+                        What is the radius of star Y?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q3', 'A', this)">A. R/2</div>
+                        <div class="option" onclick="selectOption('q3', 'B', this)">B. (√2/2)R</div>
+                        <div class="option" onclick="selectOption('q3', 'C', this)">C. R</div>
+                        <div class="option" onclick="selectOption('q3', 'D', this)">D. 2R</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q3')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q3', 'B')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q3-hint">
+                        <strong>Hint:</strong> b = L/(4πd²) and L ∝ R² (same T). Use b_Y/b_X = 2 with d_Y = d/2.
+                    </div>
+                    <div class="answer-box" id="q3-answer">
+                        <strong>Answer: B ((√2/2)R)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        b_Y/b_X = (L_Y/L_X) × (d_X/d_Y)² = 2<br>
+                        (R_Y/R_X)² × (d/(d/2))² = 2<br>
+                        (R_Y/R)² × 4 = 2<br>
+                        (R_Y/R)² = 1/2<br>
+                        R_Y = R/√2 = (√2/2)R
+                    </div>
+                </div>
+                
+                <!-- Question 4 -->
+                <div class="question-card" id="q4">
+                    <div class="question-header">
+                        <span class="question-number">Question 4</span>
+                        <span>25M.1A.SL.TZ3.8</span>
+                    </div>
+                    <div class="question-text">
+                        Star X has surface temperature T, luminosity L, and radius R.<br>
+                        Star Y has luminosity 4L and surface temperature 2T.<br><br>
+                        What is the radius of star Y?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q4', 'A', this)">A. R/2</div>
+                        <div class="option" onclick="selectOption('q4', 'B', this)">B. R/√2</div>
+                        <div class="option" onclick="selectOption('q4', 'C', this)">C. 2R</div>
+                        <div class="option" onclick="selectOption('q4', 'D', this)">D. 4R</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q4')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q4', 'A')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q4-hint">
+                        <strong>Hint:</strong> L ∝ R²T⁴. Form ratio L_Y/L_X = (R_Y/R_X)² × (T_Y/T_X)⁴
+                    </div>
+                    <div class="answer-box" id="q4-answer">
+                        <strong>Answer: A (R/2)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        L_Y/L_X = (R_Y/R)² × (2T/T)⁴<br>
+                        4 = (R_Y/R)² × 16<br>
+                        (R_Y/R)² = 4/16 = 1/4<br>
+                        R_Y = R/2
+                    </div>
+                </div>
+                
+                <!-- Question 5 -->
+                <div class="question-card" id="q5">
+                    <div class="question-header">
+                        <span class="question-number">Question 5</span>
+                        <span>25M.1A.SL.TZ3.25</span>
+                    </div>
+                    <div class="question-text">
+                        The H-R diagram shows two stars, X and Y.<br><br>
+                        <svg width="400" height="300" style="display: block; margin: 20px auto; background: white;">
+                            <!-- Axes -->
+                            <line x1="60" y1="250" x2="360" y2="250" stroke="#333" stroke-width="2"/>
+                            <line x1="60" y1="50" x2="60" y2="250" stroke="#333" stroke-width="2"/>
+                            <!-- Axis labels -->
+                            <text x="200" y="280" text-anchor="middle" font-size="14">surface temperature →</text>
+                            <text x="30" y="150" text-anchor="middle" font-size="14" transform="rotate(-90 30 150)">luminosity →</text>
+                            <!-- Main sequence band -->
+                            <path d="M 100 80 Q 200 150 320 230" fill="none" stroke="#ddd" stroke-width="60"/>
+                            <!-- Star X (upper left - hotter, more luminous) -->
+                            <circle cx="140" cy="100" r="8" fill="#667eea"/>
+                            <text x="140" y="90" text-anchor="middle" font-size="16" font-weight="bold">X</text>
+                            <!-- Star Y (lower right - cooler, less luminous) -->
+                            <circle cx="260" cy="180" r="8" fill="#764ba2"/>
+                            <text x="260" y="170" text-anchor="middle" font-size="16" font-weight="bold">Y</text>
+                        </svg>
+                        Three statements are made about star X and star Y:<br>
+                        I. Star X is hotter than star Y.<br>
+                        II. Star X has a larger radius than star Y.<br>
+                        III. Star X is more luminous than star Y.<br><br>
+                        Which statements are correct?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q5', 'A', this)">A. I and II only</div>
+                        <div class="option" onclick="selectOption('q5', 'B', this)">B. I and III only</div>
+                        <div class="option" onclick="selectOption('q5', 'C', this)">C. II and III only</div>
+                        <div class="option" onclick="selectOption('q5', 'D', this)">D. I, II and III</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q5')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q5', 'D')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q5-hint">
+                        <strong>Hint:</strong> X is left of Y (hotter) and above Y (more luminous). Since L ∝ R²T⁴ and X has higher L and higher T, what about R?
+                    </div>
+                    <div class="answer-box" id="q5-answer">
+                        <strong>Answer: D (I, II and III)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        I. TRUE: X is to the left of Y → higher temperature<br>
+                        II. TRUE: X is above Y (higher L) AND hotter. Since L ∝ R²T⁴, even with higher T, the higher L means X must have larger R<br>
+                        III. TRUE: X is above Y on the diagram → higher luminosity
+                    </div>
+                </div>
+                
+                <!-- Question 6 -->
+                <div class="question-card" id="q6">
+                    <div class="question-header">
+                        <span class="question-number">Question 6</span>
+                        <span>25M.1A.HL.TZ3.38</span>
+                    </div>
+                    <div class="question-text">
+                        Which of the following temperature and density conditions are necessary for fusion to occur in a star?
+                        <table style="margin: 20px auto; width: 80%;">
+                            <tr>
+                                <th>Temperature</th>
+                                <th>Density</th>
+                            </tr>
+                            <tr>
+                                <td>A. High</td>
+                                <td>High</td>
+                            </tr>
+                            <tr>
+                                <td>B. High</td>
+                                <td>Low</td>
+                            </tr>
+                            <tr>
+                                <td>C. Low</td>
+                                <td>High</td>
+                            </tr>
+                            <tr>
+                                <td>D. Low</td>
+                                <td>Low</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q6', 'A', this)">A. High temperature, High density</div>
+                        <div class="option" onclick="selectOption('q6', 'B', this)">B. High temperature, Low density</div>
+                        <div class="option" onclick="selectOption('q6', 'C', this)">C. Low temperature, High density</div>
+                        <div class="option" onclick="selectOption('q6', 'D', this)">D. Low temperature, Low density</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q6')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q6', 'A')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q6-hint">
+                        <strong>Hint:</strong> High T gives nuclei energy to overcome repulsion. High density increases collision frequency.
+                    </div>
+                    <div class="answer-box" id="q6-answer">
+                        <strong>Answer: A (High temperature, High density)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        BOTH high temperature AND high density are required:<br>
+                        - High T (~10⁷ K) → nuclei have enough KE to overcome electrostatic repulsion<br>
+                        - High density → more frequent collisions between nuclei
+                    </div>
+                </div>
+                
+                <!-- Question 7 -->
+                <div class="question-card" id="q7">
+                    <div class="question-header">
+                        <span class="question-number">Question 7</span>
+                        <span>25M.1A.HL.TZ3.40</span>
+                    </div>
+                    <div class="question-text">
+                        X is a star of luminosity L and apparent brightness b. Y is a star of luminosity L and apparent brightness 2b.<br><br>
+                        As viewed from Earth, what is (parallax angle of X)/(parallax angle of Y)?
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q7', 'A', this)">A. 1/√2</div>
+                        <div class="option" onclick="selectOption('q7', 'B', this)">B. 1/2</div>
+                        <div class="option" onclick="selectOption('q7', 'C', this)">C. √2</div>
+                        <div class="option" onclick="selectOption('q7', 'D', this)">D. 2</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q7')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q7', 'A')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q7-hint">
+                        <strong>Hint:</strong> b = L/(4πd²), so if same L but different b, find d_X/d_Y. Then p ∝ 1/d.
+                    </div>
+                    <div class="answer-box" id="q7-answer">
+                        <strong>Answer: A (1/√2)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        b_Y/b_X = 2 and L_Y = L_X<br>
+                        Since b = L/(4πd²): (d_X/d_Y)² = b_Y/b_X = 2<br>
+                        d_X/d_Y = √2<br>
+                        Since p = 1/d: p_X/p_Y = d_Y/d_X = 1/√2
+                    </div>
+                </div>
+                
+                <!-- Question 8 -->
+                <div class="question-card" id="q8">
+                    <div class="question-header">
+                        <span class="question-number">Question 8</span>
+                        <span>25M.2.SL.TZ2.5(b)</span>
+                    </div>
+                    <div class="question-text">
+                        The following sequence of nuclear fusion reactions takes place in the Sun:<br><br>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            Stage 1: <sup>1</sup><sub>1</sub>H + <sup>1</sup><sub>1</sub>H → <sup>2</sup><sub>1</sub>H + <sup>0</sup><sub>+1</sub>e + ν<br>
+                            Stage 2: <sup>1</sup><sub>1</sub>H + <sup>2</sup><sub>1</sub>H → <sup>3</sup><sub>2</sub>He + γ<br>
+                            Stage 3: <sup>3</sup><sub>2</sub>He + <sup>3</sup><sub>2</sub>He → <sup>4</sup><sub>2</sub>He + 2 × <sup>1</sup><sub>1</sub>H
+                        </div>
+                        The nuclear mass of <sup>1</sup><sub>1</sub>H is 1.007276 u and that of <sup>2</sup><sub>1</sub>H is 2.013550 u.<br>
+                        The mass of a positron is 0.000549 u.<br><br>
+                        <strong>Estimate the energy released in Stage 1 of these reactions.</strong>
+                    </div>
+                    <div class="options">
+                        <div class="option" onclick="selectOption('q8', 'A', this)">A. 0.42 MeV</div>
+                        <div class="option" onclick="selectOption('q8', 'B', this)">B. 0.93 MeV</div>
+                        <div class="option" onclick="selectOption('q8', 'C', this)">C. 1.5 MeV</div>
+                        <div class="option" onclick="selectOption('q8', 'D', this)">D. 3.7 MeV</div>
+                    </div>
+                    <div class="button-group">
+                        <button onclick="showHint('q8')">💡 Show Hint</button>
+                        <button onclick="checkAnswer('q8', 'A')">✓ Check Answer</button>
+                    </div>
+                    <div class="hint-box" id="q8-hint">
+                        <strong>Hint:</strong> Calculate mass defect: Δm = (total mass before) - (total mass after). Don't forget the positron mass! Then use Q = Δm × 931.5 MeV/u.
+                    </div>
+                    <div class="answer-box" id="q8-answer">
+                        <strong>Answer: A (0.42 MeV)</strong><br>
+                        <strong>Explanation:</strong><br>
+                        Stage 1: <sup>1</sup><sub>1</sub>H + <sup>1</sup><sub>1</sub>H → <sup>2</sup><sub>1</sub>H + <sup>0</sup><sub>+1</sub>e + ν<br><br>
+                        Mass before: 2 × 1.007276 = 2.014552 u<br>
+                        Mass after: 2.013550 + 0.000549 = 2.014099 u (neutrino mass ≈ 0)<br>
+                        Δm = 2.014552 - 2.014099 = 0.000453 u<br><br>
+                        <strong>Alternative calculation (as in markscheme):</strong><br>
+                        Δm = 2(1.007276) - 2.013550 - 0.000549 = 4.53 × 10⁻⁴ u<br><br>
+                        Q = 4.53 × 10⁻⁴ × 931.5 = 0.422 MeV ≈ 0.42 MeV<br><br>
+                        <strong>⚠️ Common mistake:</strong> Forgetting the positron mass gives 0.93 MeV (incorrect!)
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin: 40px 0; padding: 30px; background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%); border-radius: 10px;">
+                    <h2 style="color: #667eea;">🎉 Practice Complete!</h2>
+                    <p style="font-size: 1.2em; margin-top: 15px;">Review the theory and visualizations to deepen your understanding of astronomy.</p>
+                    <button onclick="resetAllQuestions()" style="margin-top: 20px; font-size: 1.1em; padding: 12px 30px;">🔄 Reset All Questions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Score tracking
+        let score = 0;
+        let answered = new Set();
+        
+        function updateScore() {
+            document.getElementById('scoreDisplay').textContent = `Score: ${score}/8`;
+        }
+        
+        // Question handling
+        function selectOption(questionId, option, element) {
+            const options = document.querySelectorAll(`#${questionId} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+        
+        function showHint(questionId) {
+            const hint = document.getElementById(`${questionId}-hint`);
+            hint.classList.toggle('show');
+        }
+        
+        function checkAnswer(questionId, correctAnswer) {
+            // Just show the answer box - that's it!
+            const answerBox = document.getElementById(questionId + '-answer');
+            answerBox.classList.add('show');
+            
+            // Update score only once
+            if (!answered.has(questionId)) {
+                const selected = document.querySelector(`#${questionId} .option.selected`);
+                if (selected) {
+                    // Find which option was selected
+                    const options = document.querySelectorAll(`#${questionId} .option`);
+                    for (let i = 0; i < options.length; i++) {
+                        if (options[i] === selected) {
+                            const selectedLetter = ['A', 'B', 'C', 'D'][i];
+                            if (selectedLetter === correctAnswer) {
+                                score++;
+                            }
+                            break;
+                        }
+                    }
+                }
+                answered.add(questionId);
+                updateScore();
+            }
+        }
+        
+        function resetAllQuestions() {
+            for (let i = 1; i <= 8; i++) {
+                const qId = `q${i}`;
+                const options = document.querySelectorAll(`#${qId} .option`);
+                options.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                    opt.style.pointerEvents = 'auto';
+                });
+                document.getElementById(`${qId}-hint`).classList.remove('show');
+                document.getElementById(`${qId}-answer`).classList.remove('show');
+            }
+            score = 0;
+            answered.clear();
+            updateScore();
+        }
+        
+        // ===== PARALLAX VISUALIZATION =====
+        const parallaxCanvas = document.getElementById('parallaxCanvas');
+        const parallaxCtx = parallaxCanvas.getContext('2d');
+        let parallaxAngle = 0;
+        let parallaxAnimating = false;
+        
+        function updateParallax() {
+            const distance = parseFloat(document.getElementById('starDistance').value);
+            document.getElementById('distanceValue').textContent = distance;
+            const p = 1 / distance;
+            document.getElementById('parallaxAngle').textContent = p.toFixed(6);
+            drawParallax();
+        }
+        
+        function drawParallax() {
+            const distance = parseFloat(document.getElementById('starDistance').value);
+            const scale = 0.5;
+            
+            parallaxCtx.fillStyle = '#000';
+            parallaxCtx.fillRect(0, 0, parallaxCanvas.width, parallaxCanvas.height);
+            
+            const centerX = parallaxCanvas.width / 2;
+            const centerY = parallaxCanvas.height / 2;
+            
+            // Draw distant star
+            parallaxCtx.fillStyle = '#fff';
+            parallaxCtx.beginPath();
+            parallaxCtx.arc(centerX, 80, 5, 0, Math.PI * 2);
+            parallaxCtx.fill();
+            parallaxCtx.fillText('Distant Star', centerX - 40, 65);
+            
+            // Draw Sun
+            parallaxCtx.fillStyle = '#ffcc00';
+            parallaxCtx.beginPath();
+            parallaxCtx.arc(centerX, centerY, 15, 0, Math.PI * 2);
+            parallaxCtx.fill();
+            parallaxCtx.fillStyle = '#fff';
+            parallaxCtx.fillText('Sun', centerX - 15, centerY + 35);
+            
+            // Draw Earth's orbit
+            const orbitRadius = 60;
+            parallaxCtx.strokeStyle = '#444';
+            parallaxCtx.setLineDash([5, 5]);
+            parallaxCtx.beginPath();
+            parallaxCtx.arc(centerX, centerY, orbitRadius, 0, Math.PI * 2);
+            parallaxCtx.stroke();
+            parallaxCtx.setLineDash([]);
+            
+            // Draw Earth at two positions
+            const earthX1 = centerX + orbitRadius * Math.cos(parallaxAngle);
+            const earthY1 = centerY + orbitRadius * Math.sin(parallaxAngle);
+            const earthX2 = centerX + orbitRadius * Math.cos(parallaxAngle + Math.PI);
+            const earthY2 = centerY + orbitRadius * Math.sin(parallaxAngle + Math.PI);
+            
+            parallaxCtx.fillStyle = '#0088ff';
+            parallaxCtx.beginPath();
+            parallaxCtx.arc(earthX1, earthY1, 8, 0, Math.PI * 2);
+            parallaxCtx.fill();
+            
+            parallaxCtx.fillStyle = '#00ff88';
+            parallaxCtx.beginPath();
+            parallaxCtx.arc(earthX2, earthY2, 8, 0, Math.PI * 2);
+            parallaxCtx.fill();
+            
+            // Draw sight lines to star
+            const starX = centerX + (distance / 500) * 100 * Math.sin(parallaxAngle * 2);
+            const starY = centerY + 150;
+            
+            parallaxCtx.fillStyle = '#ffff00';
+            parallaxCtx.beginPath();
+            parallaxCtx.arc(starX, starY, 6, 0, Math.PI * 2);
+            parallaxCtx.fill();
+            
+            parallaxCtx.strokeStyle = '#0088ff';
+            parallaxCtx.beginPath();
+            parallaxCtx.moveTo(earthX1, earthY1);
+            parallaxCtx.lineTo(starX, starY);
+            parallaxCtx.stroke();
+            
+            parallaxCtx.strokeStyle = '#00ff88';
+            parallaxCtx.beginPath();
+            parallaxCtx.moveTo(earthX2, earthY2);
+            parallaxCtx.lineTo(starX, starY);
+            parallaxCtx.stroke();
+            
+            parallaxCtx.fillStyle = '#fff';
+            parallaxCtx.fillText('Target Star', starX - 35, starY + 20);
+            parallaxCtx.fillText('Earth (June)', earthX1 + 15, earthY1);
+            parallaxCtx.fillText('Earth (Dec)', earthX2 - 70, earthY2);
+        }
+        
+        function animateParallax() {
+            if (parallaxAnimating) {
+                parallaxAngle += 0.02;
+                drawParallax();
+                requestAnimationFrame(animateParallax);
+            }
+        }
+        
+        function toggleParallaxAnimation() {
+            parallaxAnimating = !parallaxAnimating;
+            if (parallaxAnimating) animateParallax();
+        }
+        
+        // ===== H-R DIAGRAM =====
+        const hrCanvas = document.getElementById('hrCanvas');
+        const hrCtx = hrCanvas.getContext('2d');
+        
+        function drawHR() {
+            hrCtx.fillStyle = '#000';
+            hrCtx.fillRect(0, 0, hrCanvas.width, hrCanvas.height);
+            
+            // Axes
+            hrCtx.strokeStyle = '#fff';
+            hrCtx.lineWidth = 2;
+            hrCtx.beginPath();
+            hrCtx.moveTo(80, 550);
+            hrCtx.lineTo(750, 550);
+            hrCtx.moveTo(80, 50);
+            hrCtx.lineTo(80, 550);
+            hrCtx.stroke();
+            
+            // Labels
+            hrCtx.fillStyle = '#fff';
+            hrCtx.font = '14px Arial';
+            hrCtx.fillText('Temperature (K) →', 350, 580);
+            hrCtx.save();
+            hrCtx.translate(20, 300);
+            hrCtx.rotate(-Math.PI / 2);
+            hrCtx.fillText('Luminosity (L☉) →', 0, 0);
+            hrCtx.restore();
+            
+            // Temperature scale (reversed - hot on left)
+            const temps = [30000, 20000, 10000, 6000, 3000];
+            temps.forEach((t, i) => {
+                const x = 100 + i * 150;
+                hrCtx.fillText(t, x, 570);
+            });
+            
+            // Luminosity scale (log)
+            const lums = [10000, 100, 1, 0.01, 0.0001];
+            lums.forEach((l, i) => {
+                const y = 100 + i * 100;
+                hrCtx.fillText(l, 20, y + 5);
+            });
+            
+            // Main sequence
+            hrCtx.strokeStyle = '#4444ff';
+            hrCtx.lineWidth = 40;
+            hrCtx.globalAlpha = 0.3;
+            hrCtx.beginPath();
+            hrCtx.moveTo(120, 80);
+            hrCtx.quadraticCurveTo(400, 300, 700, 520);
+            hrCtx.stroke();
+            hrCtx.globalAlpha = 1;
+            
+            // Giants
+            hrCtx.fillStyle = '#ff4444';
+            hrCtx.globalAlpha = 0.3;
+            hrCtx.beginPath();
+            hrCtx.ellipse(600, 150, 100, 80, 0, 0, Math.PI * 2);
+            hrCtx.fill();
+            hrCtx.globalAlpha = 1;
+            
+            // White dwarfs
+            hrCtx.fillStyle = '#ffffff';
+            hrCtx.globalAlpha = 0.3;
+            hrCtx.beginPath();
+            hrCtx.ellipse(200, 480, 80, 40, 0, 0, Math.PI * 2);
+            hrCtx.fill();
+            hrCtx.globalAlpha = 1;
+            
+            // Sample stars
+            const stars = [
+                {x: 150, y: 100, color: '#8888ff', name: 'Blue Giant'},
+                {x: 300, y: 280, color: '#ffff88', name: 'Sun-like'},
+                {x: 550, y: 450, color: '#ff8844', name: 'Red Dwarf'},
+                {x: 180, y: 480, color: '#ffffff', name: 'White Dwarf'},
+                {x: 620, y: 140, color: '#ff4444', name: 'Red Giant'}
+            ];
+            
+            stars.forEach(star => {
+                hrCtx.fillStyle = star.color;
+                hrCtx.beginPath();
+                hrCtx.arc(star.x, star.y, 5, 0, Math.PI * 2);
+                hrCtx.fill();
+            });
+            
+            // Labels
+            hrCtx.fillStyle = '#fff';
+            hrCtx.font = '12px Arial';
+            hrCtx.fillText('Main Sequence', 350, 320);
+            hrCtx.fillText('Giants', 580, 120);
+            hrCtx.fillText('White Dwarfs', 160, 500);
+        }
+        
+        hrCanvas.addEventListener('click', (e) => {
+            const rect = hrCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Estimate temperature (reversed scale)
+            const temp = Math.round(30000 - (x - 100) * 27000 / 600);
+            // Estimate luminosity (log scale)
+            const logLum = 4 - (y - 100) * 8 / 450;
+            const lum = Math.pow(10, logLum).toFixed(2);
+            
+            // Determine type
+            let type = 'Unknown';
+            if (y < 250 && x > 500) type = 'Red Giant/Supergiant';
+            else if (y > 400 && x < 300) type = 'White Dwarf';
+            else if (x > 120 && x < 700 && Math.abs((x - 120) * 0.65 - (y - 80)) < 50) type = 'Main Sequence';
+            
+            document.getElementById('hrTemp').textContent = temp;
+            document.getElementById('hrLum').textContent = lum;
+            document.getElementById('hrType').textContent = type;
+        });
+        
+        function resetHR() {
+            document.getElementById('hrTemp').textContent = '-';
+            document.getElementById('hrLum').textContent = '-';
+            document.getElementById('hrType').textContent = '-';
+        }
+        
+        // ===== BLACKBODY RADIATION =====
+        const bbCanvas = document.getElementById('blackbodyCanvas');
+        const bbCtx = bbCanvas.getContext('2d');
+        
+        function updateBlackbody() {
+            const T = parseFloat(document.getElementById('bbTemp').value);
+            document.getElementById('bbTempValue').textContent = T;
+            
+            const lambda_max = 2.9e-3 / T * 1e9; // nm
+            document.getElementById('peakWavelength').textContent = lambda_max.toFixed(0);
+            
+            let color;
+            if (lambda_max < 450) color = 'Blue/UV';
+            else if (lambda_max < 495) color = 'Blue';
+            else if (lambda_max < 570) color = 'Green';
+            else if (lambda_max < 590) color = 'Yellow';
+            else if (lambda_max < 620) color = 'Orange';
+            else color = 'Red/IR';
+            document.getElementById('colorRegion').textContent = color;
+            
+            drawBlackbody(T, lambda_max);
+        }
+        
+        function drawBlackbody(T, lambda_max) {
+            bbCtx.fillStyle = '#000';
+            bbCtx.fillRect(0, 0, bbCanvas.width, bbCanvas.height);
+            
+            // Axes
+            bbCtx.strokeStyle = '#fff';
+            bbCtx.lineWidth = 2;
+            bbCtx.beginPath();
+            bbCtx.moveTo(60, 350);
+            bbCtx.lineTo(760, 350);
+            bbCtx.moveTo(60, 50);
+            bbCtx.lineTo(60, 350);
+            bbCtx.stroke();
+            
+            // Labels
+            bbCtx.fillStyle = '#fff';
+            bbCtx.font = '14px Arial';
+            bbCtx.fillText('Wavelength (nm)', 350, 380);
+            bbCtx.fillText('Intensity', 10, 200);
+            
+            // Draw spectrum curve with proper Planck function
+            bbCtx.strokeStyle = '#00ffff';
+            bbCtx.lineWidth = 2;
+            bbCtx.beginPath();
+            
+            // Constants for Planck function (simplified for visualization)
+            const h = 6.626e-34;
+            const c = 3e8;
+            const k = 1.381e-23;
+            
+            let maxIntensity = 0;
+            const intensities = [];
+            
+            // First pass: find maximum intensity for normalization
+            for (let lambda = 100; lambda < 2000; lambda += 5) {
+                const lambda_m = lambda * 1e-9; // Convert to meters
+                const exponent = (h * c) / (lambda_m * k * T);
+                let intensity;
+                
+                // Avoid overflow for large exponents
+                if (exponent > 100) {
+                    intensity = 0;
+                } else {
+                    intensity = 1 / (Math.pow(lambda_m, 5) * (Math.exp(exponent) - 1));
+                }
+                
+                intensities.push(intensity);
+                if (intensity > maxIntensity) maxIntensity = intensity;
+            }
+            
+            // Second pass: draw normalized curve
+            let idx = 0;
+            for (let lambda = 100; lambda < 2000; lambda += 5) {
+                const x = 60 + (lambda - 100) * 700 / 1900;
+                const normalizedIntensity = intensities[idx] / maxIntensity;
+                const y = 350 - normalizedIntensity * 280; // Scale to fit canvas
+                
+                if (lambda === 100) bbCtx.moveTo(x, y);
+                else bbCtx.lineTo(x, y);
+                idx++;
+            }
+            bbCtx.stroke();
+            
+            // Mark peak at Wien's wavelength
+            const peakX = 60 + (lambda_max - 100) * 700 / 1900;
+            bbCtx.strokeStyle = '#ffff00';
+            bbCtx.setLineDash([5, 5]);
+            bbCtx.beginPath();
+            bbCtx.moveTo(peakX, 50);
+            bbCtx.lineTo(peakX, 350);
+            bbCtx.stroke();
+            bbCtx.setLineDash([]);
+            
+            bbCtx.fillStyle = '#ffff00';
+            bbCtx.fillText(`λ_max = ${lambda_max.toFixed(0)} nm`, peakX - 60, 30);
+            
+            // Visible spectrum bar
+            const vis = [
+                {start: 380, end: 450, color: '#8800ff'},
+                {start: 450, end: 495, color: '#0000ff'},
+                {start: 495, end: 570, color: '#00ff00'},
+                {start: 570, end: 590, color: '#ffff00'},
+                {start: 590, end: 620, color: '#ff8800'},
+                {start: 620, end: 750, color: '#ff0000'}
+            ];
+            
+            vis.forEach(band => {
+                const x1 = 60 + (band.start - 100) * 700 / 1900;
+                const x2 = 60 + (band.end - 100) * 700 / 1900;
+                bbCtx.fillStyle = band.color;
+                bbCtx.fillRect(x1, 360, x2 - x1, 15);
+            });
+        }
+        
+        // ===== LUMINOSITY VISUALIZATION =====
+        const lumCanvas = document.getElementById('luminosityCanvas');
+        const lumCtx = lumCanvas.getContext('2d');
+        
+        function updateLuminosity() {
+            const R = parseFloat(document.getElementById('starRadius').value);
+            const T = parseFloat(document.getElementById('starTemp').value);
+            document.getElementById('radiusDisplay').textContent = R.toFixed(1);
+            document.getElementById('tempDisplay').textContent = T;
+            
+            // L ∝ R²T⁴ (relative to Sun: R=1, T=5800)
+            const L = Math.pow(R, 2) * Math.pow(T / 5800, 4);
+            document.getElementById('lumValue').textContent = L.toFixed(2);
+            
+            drawLuminosityComparison(R, T, L);
+        }
+        
+        function drawLuminosityComparison(R, T, L) {
+            lumCtx.fillStyle = '#000';
+            lumCtx.fillRect(0, 0, lumCanvas.width, lumCanvas.height);
+            
+            const centerX = lumCanvas.width / 2;
+            const centerY = lumCanvas.height / 2;
+            
+            // Draw Sun (reference)
+            lumCtx.fillStyle = '#ffcc00';
+            lumCtx.beginPath();
+            lumCtx.arc(centerX - 150, centerY, 50, 0, Math.PI * 2);
+            lumCtx.fill();
+            
+            lumCtx.fillStyle = '#fff';
+            lumCtx.font = '14px Arial';
+            lumCtx.fillText('Sun', centerX - 170, centerY + 70);
+            lumCtx.fillText('R = 1 R☉', centerX - 180, centerY + 90);
+            lumCtx.fillText('T = 5800 K', centerX - 190, centerY + 105);
+            lumCtx.fillText('L = 1 L☉', centerX - 180, centerY + 120);
+            
+            // Draw comparison star
+            const starRadius = 50 * R;
+            // Color based on temperature
+            let starColor;
+            if (T < 4000) starColor = '#ff4444';
+            else if (T < 6000) starColor = '#ffaa44';
+            else if (T < 7500) starColor = '#ffff88';
+            else if (T < 10000) starColor = '#ffffff';
+            else starColor = '#8888ff';
+            
+            lumCtx.fillStyle = starColor;
+            lumCtx.beginPath();
+            lumCtx.arc(centerX + 150, centerY, starRadius, 0, Math.PI * 2);
+            lumCtx.fill();
+            
+            lumCtx.fillStyle = '#fff';
+            lumCtx.fillText('Comparison', centerX + 100, centerY + 70);
+            lumCtx.fillText(`R = ${R.toFixed(1)} R☉`, centerX + 100, centerY + 90);
+            lumCtx.fillText(`T = ${T} K`, centerX + 100, centerY + 105);
+            lumCtx.fillText(`L = ${L.toFixed(2)} L☉`, centerX + 100, centerY + 120);
+        }
+        
+        // ===== DOPPLER EFFECT =====
+        const dopplerCanvas = document.getElementById('dopplerCanvas');
+        const dopplerCtx = dopplerCanvas.getContext('2d');
+        let dopplerAngle = 0;
+        let dopplerAnimating = false;
+        
+        function updateDoppler() {
+            const v = parseFloat(document.getElementById('rotationSpeed').value);
+            document.getElementById('speedDisplay').textContent = v;
+            
+            const c = 3e5; // km/s
+            const lambda0 = 656.2797; // nm
+            const deltaLambda = lambda0 * v / c;
+            document.getElementById('wavelengthShift').textContent = deltaLambda.toFixed(4);
+            
+            drawDoppler(v);
+        }
+        
+        function drawDoppler(v) {
+            dopplerCtx.fillStyle = '#000';
+            dopplerCtx.fillRect(0, 0, dopplerCanvas.width, dopplerCanvas.height);
+            
+            const centerX = dopplerCanvas.width / 2;
+            const centerY = dopplerCanvas.height / 2;
+            const radius = 100;
+            
+            // Draw star
+            dopplerCtx.fillStyle = '#ffcc00';
+            dopplerCtx.beginPath();
+            dopplerCtx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            dopplerCtx.fill();
+            
+            // Draw rotation arrow
+            dopplerCtx.strokeStyle = '#fff';
+            dopplerCtx.lineWidth = 3;
+            dopplerCtx.beginPath();
+            dopplerCtx.arc(centerX, centerY, radius + 20, 0.5, 2, false);
+            dopplerCtx.stroke();
+            
+            // Draw arrow head
+            dopplerCtx.fillStyle = '#fff';
+            dopplerCtx.beginPath();
+            dopplerCtx.moveTo(centerX + (radius + 20) * Math.cos(2), centerY + (radius + 20) * Math.sin(2));
+            dopplerCtx.lineTo(centerX + (radius + 30) * Math.cos(1.9), centerY + (radius + 30) * Math.sin(1.9));
+            dopplerCtx.lineTo(centerX + (radius + 10) * Math.cos(2.1), centerY + (radius + 10) * Math.sin(2.1));
+            dopplerCtx.fill();
+            
+            // Mark approaching and receding sides
+            const approachX = centerX - radius * Math.cos(dopplerAngle);
+            const approachY = centerY - radius * Math.sin(dopplerAngle);
+            const recedeX = centerX + radius * Math.cos(dopplerAngle);
+            const recedeY = centerY + radius * Math.sin(dopplerAngle);
+            
+            dopplerCtx.fillStyle = '#00ffff'; // Blue (approaching)
+            dopplerCtx.beginPath();
+            dopplerCtx.arc(approachX, approachY, 10, 0, Math.PI * 2);
+            dopplerCtx.fill();
+            
+            dopplerCtx.fillStyle = '#ff0000'; // Red (receding)
+            dopplerCtx.beginPath();
+            dopplerCtx.arc(recedeX, recedeY, 10, 0, Math.PI * 2);
+            dopplerCtx.fill();
+            
+            // Labels
+            dopplerCtx.fillStyle = '#fff';
+            dopplerCtx.font = '14px Arial';
+            dopplerCtx.fillText('Approaching (blueshift)', approachX - 100, approachY - 20);
+            dopplerCtx.fillText('Receding (redshift)', recedeX + 20, recedeY - 20);
+            
+            // To Earth arrow
+            dopplerCtx.strokeStyle = '#888';
+            dopplerCtx.setLineDash([5, 5]);
+            dopplerCtx.beginPath();
+            dopplerCtx.moveTo(dopplerCanvas.width - 100, centerY);
+            dopplerCtx.lineTo(dopplerCanvas.width - 20, centerY);
+            dopplerCtx.stroke();
+            dopplerCtx.setLineDash([]);
+            dopplerCtx.fillText('To Earth', dopplerCanvas.width - 95, centerY - 10);
+        }
+        
+        function animateDoppler() {
+            if (dopplerAnimating) {
+                dopplerAngle += 0.05;
+                const v = parseFloat(document.getElementById('rotationSpeed').value);
+                drawDoppler(v);
+                requestAnimationFrame(animateDoppler);
+            }
+        }
+        
+        function toggleDopplerAnimation() {
+            dopplerAnimating = !dopplerAnimating;
+            if (dopplerAnimating) animateDoppler();
+        }
+        
+        // Initialize visualizations
+        updateParallax();
+        drawHR();
+        updateBlackbody();
+        updateLuminosity();
+        updateDoppler();
+        updateScore();
+    </script>
+</body>
+</html>
